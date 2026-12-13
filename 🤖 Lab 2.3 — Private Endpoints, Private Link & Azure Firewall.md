@@ -22,49 +22,53 @@ In this hands-on lab, you will build a **Hub-and-Spoke Zero Trust network topolo
 
 ```
 flowchart LR
-    subgraph Internet["🌍 Public Internet"]
-        EXT["❌ External Attacker / Public Client"]
+    subgraph Internet["Public Internet"]
+        EXT["External Attacker or Public Client"]
     end
 
-    subgraph HubVNet["🏢 Hub VNet: vnet-hub-sec (10.23.0.0/16)"]
+    subgraph HubVNet["Hub VNet - vnet-hub-sec 10.23.0.0/16"]
         direction TB
-        FW_SUB["🛡️ AzureFirewallSubnet (10.23.1.0/26)<br/>🔥 Azure Firewall (10.23.1.4)<br/>• Network & Application FQDN Rules<br/>• Threat Intelligence & Egress Inspection"]
+        FW_SUB["AzureFirewallSubnet 10.23.1.0/26 - Azure Firewall 10.23.1.4 - Network and Application FQDN Rules, Threat Intelligence and Egress Inspection"]
     end
 
-    subgraph SpokeVNet["⚙️ Spoke VNet: vnet-spoke-app (10.24.0.0/16)"]
+    subgraph SpokeVNet["Spoke VNet - vnet-spoke-app 10.24.0.0/16"]
         direction TB
-        subgraph WorkloadSub["📦 snet-workload (10.24.1.0/24) + UDR (0.0.0.0/0 -> 10.23.1.4)"]
-            VM["💻 vm-app-client-01 (10.24.1.4)"]
+        subgraph WorkloadSub["snet-workload 10.24.1.0/24 with UDR to 10.23.1.4"]
+            VM["vm-app-client-01 10.24.1.4"]
         end
-        subgraph PeSub["🔌 snet-private-endpoints (10.24.2.0/24)"]
-            PE_STG["🗄️ pe-storage (10.24.2.4)"]
-            PE_KV["🔑 pe-keyvault (10.24.2.5)"]
-            PE_SQL["🛢️ pe-sql (10.24.2.6)"]
+        subgraph PeSub["snet-private-endpoints 10.24.2.0/24"]
+            PE_STG["pe-storage 10.24.2.4"]
+            PE_KV["pe-keyvault 10.24.2.5"]
+            PE_SQL["pe-sql 10.24.2.6"]
         end
     end
 
-    subgraph PaaS["☁️ Hardened Azure PaaS (Public Network Access = Disabled ❌)"]
+    subgraph PaaS["Hardened Azure PaaS - Public Network Access Disabled"]
         direction TB
-        STG["🗄️ Azure Storage Account"]
-        KV["🔑 Azure Key Vault"]
-        SQL["🛢️ Azure SQL Server"]
-        DNS["🌐 Azure Private DNS Zones<br/>(privatelink.*.windows.net / azure.net)"]
+        STG["Azure Storage Account"]
+        KV["Azure Key Vault"]
+        SQL["Azure SQL Server"]
+        DNS["Azure Private DNS Zones - privatelink zones"]
     end
 
-    EXT -.->|Blocked ❌ Public Access Disabled| STG & KV & SQL
+    EXT -.->|Blocked - Public Access Disabled| STG
+    EXT -.->|Blocked - Public Access Disabled| KV
+    EXT -.->|Blocked - Public Access Disabled| SQL
     VM -->|Egress Internet Traffic via UDR| FW_SUB
-    VM -->|Private DNS -> 10.24.2.x| PE_STG & PE_KV & PE_SQL
+    VM -->|Private DNS to 10.24.2.x| PE_STG
+    VM -->|Private DNS to 10.24.2.x| PE_KV
+    VM -->|Private DNS to 10.24.2.x| PE_SQL
     PE_STG ===|Microsoft Backbone Private Link| STG
     PE_KV ===|Microsoft Backbone Private Link| KV
     PE_SQL ===|Microsoft Backbone Private Link| SQL
-    DNS -.->|Linked to Spoke & Hub VNets| SpokeVNet
+    DNS -.->|Linked to Spoke and Hub VNets| SpokeVNet
 
-    style Internet fill:#FDE7E9,stroke:#A80000,stroke-width:2px,color:#000
-    style HubVNet fill:#FFF8E6,stroke:#D83B01,stroke-width:2px,color:#000
-    style SpokeVNet fill:#F3F9FF,stroke:#0078D4,stroke-width:2px,color:#000
-    style PaaS fill:#F4FBF4,stroke:#107C10,stroke-width:2px,color:#000
-    style FW_SUB fill:#FFE8D6,stroke:#D83B01,stroke-width:1.5px,color:#000
-    style DNS fill:#EDE3FA,stroke:#5C2D91,stroke-width:1.5px,color:#000
+    style Internet fill:#FDE7E9,stroke:#A80000,stroke-width:2px,color:#000000
+    style HubVNet fill:#FFF8E6,stroke:#D83B01,stroke-width:2px,color:#000000
+    style SpokeVNet fill:#F3F9FF,stroke:#0078D4,stroke-width:2px,color:#000000
+    style PaaS fill:#F4FBF4,stroke:#107C10,stroke-width:2px,color:#000000
+    style FW_SUB fill:#FFE8D6,stroke:#D83B01,stroke-width:1.5px,color:#000000
+    style DNS fill:#EDE3FA,stroke:#5C2D91,stroke-width:1.5px,color:#000000
 
 ```
 
