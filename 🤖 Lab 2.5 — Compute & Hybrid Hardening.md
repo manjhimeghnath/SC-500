@@ -21,7 +21,6 @@ In this hands-on lab, you will harden an Azure Virtual Machine (`vm-sc500-lab25`
 * **Hybrid & Multicloud Onboarding (Azure Arc):** Generate an Azure Arc onboarding script (`azcmagent`) / service principal onboarding workflow for connecting on-premises or AWS/GCP servers into Azure governance and Defender/Sentinel monitoring.
 
 ## 🗺️ Compute & Hybrid Hardening Architecture Diagram
-
 ```mermaid
 flowchart TB
     subgraph ADMIN["Administrator"]
@@ -71,7 +70,6 @@ flowchart TB
     class MDC,KV,DES,ARCSVC cloud
     class ARC hybrid
 ```
-
 ## ✅ Prerequisites
 
 Before starting this lab, verify that the following requirements are met:
