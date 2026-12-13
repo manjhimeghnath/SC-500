@@ -20,7 +20,7 @@ In this hands-on lab, you will use **Microsoft Purview Data Security Posture Man
 
 ## 🗺️ Purview DSPM SharePoint Oversharing & AI Posture Architecture
 
-```
+```mermaid
 flowchart TB
     subgraph DataSources["📂 Microsoft 365 & AI Data Plane"]
         direction TB
