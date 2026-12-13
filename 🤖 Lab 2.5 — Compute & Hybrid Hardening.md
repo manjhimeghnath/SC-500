@@ -23,7 +23,6 @@ In this hands-on lab, you will harden an Azure Virtual Machine (`vm-sc500-lab25`
 ## 🗺️ Compute & Hybrid Hardening Architecture Diagram
 
 ```
-
 flowchart TB
     subgraph ADMIN["Administrator"]
         U["Security or Infra Admin - MFA and RBAC verified"]
@@ -71,7 +70,6 @@ flowchart TB
     class VM compute
     class MDC,KV,DES,ARCSVC cloud
     class ARC hybrid
-
 ```
 
 ## ✅ Prerequisites
