@@ -20,7 +20,7 @@ In this hands-on lab, you will configure **real-time protection and guardrails f
 
 ## 🗺️ Copilot Studio, APIM AI Gateway & Defender AI Guardrails Architecture
 
-```
+```mermaid
 flowchart TB
     subgraph Users["Users & Invokers"]
         U1["Copilot Studio Agent User - M365, Web or Channel"]
@@ -62,12 +62,12 @@ flowchart TB
 
 Before starting this lab, verify that the following requirements are met:
 
-| Requirement | Specification / Details | 
-| ----- | ----- | 
-| **Azure & M365 Environments** | An active Azure subscription (Pay-As-You-Go or Visual Studio subscription) with access to **Microsoft Foundry** and **Azure API Management**, plus a **Microsoft Copilot Studio** / Power Platform test environment where permitted. | 
-| **Required Permissions** | `Owner` or (`Contributor` + `API Management Service Contributor` + `Security Admin`) on the target Azure resource group/subscription, and Power Platform / Copilot Studio / Defender admin permissions for agent protection settings. | 
-| **Cost Awareness (CRITICAL)** | **Azure API Management** instances and **Microsoft Foundry** token usage incur charges while provisioned/used (note that **Defender for AI Services** includes a 30-day free trial up to a 75-billion-token cap before token scanning charges apply). Delete the lab resource group immediately after testing. | 
-| **Local Tooling (For Automation)** | PowerShell 7.4+ with `Az.Accounts`, `Az.Resources`, `Az.Security`, and `Az.ApiManagement` modules installed, or **Azure Cloud Shell**. | 
+| Requirement | Specification / Details |
+| ----- | ----- |
+| **Azure & M365 Environments** | An active Azure subscription (Pay-As-You-Go or Visual Studio subscription) with access to **Microsoft Foundry** and **Azure API Management**, plus a **Microsoft Copilot Studio** / Power Platform test environment where permitted. |
+| **Required Permissions** | `Owner` or (`Contributor` + `API Management Service Contributor` + `Security Admin`) on the target Azure resource group/subscription, and Power Platform / Copilot Studio / Defender admin permissions for agent protection settings. |
+| **Cost Awareness (CRITICAL)** | **Azure API Management** instances and **Microsoft Foundry** token usage incur charges while provisioned/used (note that **Defender for AI Services** includes a 30-day free trial up to a 75-billion-token cap before token scanning charges apply). Delete the lab resource group immediately after testing. |
+| **Local Tooling (For Automation)** | PowerShell 7.4+ with `Az.Accounts`, `Az.Resources`, `Az.Security`, and `Az.ApiManagement` modules installed, or **Azure Cloud Shell**. |
 
 ## 🛠️ Step-by-Step Lab Execution (Portal Walkthrough)
 
@@ -147,7 +147,7 @@ Use the following technically verified **Azure PowerShell** (`Az.Security`, `Az.
 
 ### 1️⃣ Connect & Initialize Variables
 
-```
+```powershell
 # Install required modules if not already installed
 # Install-Module Az.Accounts, Az.Resources, Az.Security, Az.ApiManagement -Scope CurrentUser -Force
 
@@ -161,25 +161,21 @@ $OrgName      = "SC500-AI-Security-Lab"
 $AdminEmail   = "secops-lab@yourdomain.com" # Replace with your email
 
 Write-Host "Lab 3.5 Targets -> RG: $RgName | APIM Gateway: $ApimName" -ForegroundColor Cyan
-
-
 ```
 
 ### 2️⃣ Enable Defender for AI Services on Subscription
 
-```
+```powershell
 # Enable Microsoft Defender for AI Services (AI threat protection)
 Set-AzSecurityPricing -Name "AIServices" -PricingTier "Standard"
 
 Get-AzSecurityPricing -Name "AIServices" |
     Select-Object Name, PricingTier, FreeTrialRemainingTime | Format-Table -AutoSize
-
-
 ```
 
 ### 3️⃣ Deploy Azure API Management (`Basic v2`) Instance for AI Gateway
 
-```
+```powershell
 # Create Resource Group
 New-AzResourceGroup -Name $RgName -Location $Location -Force | Out-Null
 
@@ -194,29 +190,23 @@ $Apim = New-AzApiManagement -ResourceGroupName $RgName `
     -SkuCount 1
 
 Write-Host "Deployed APIM instance: $($Apim.Name) (Gateway URL: $($Apim.GatewayUrl))" -ForegroundColor Green
-
-
 ```
 
 ### 4️⃣ Audit Defender AI Pricing & APIM Gateway Status
 
-```
+```powershell
 # Verify Defender AI Services & APIM Gateway properties
 Get-AzSecurityPricing -Name "AIServices" | Select-Object Name, PricingTier
 Get-AzApiManagement -ResourceGroupName $RgName -Name $ApimName |
     Select-Object Name, Sku, ProvisioningState, GatewayUrl
-
-
 ```
 
 ### 5️⃣ Cleanup Script (Post-Lab Teardown — Run Immediately to Stop APIM Billing)
 
-```
+```powershell
 # Delete Resource Group immediately to stop hourly API Management charges
 Remove-AzResourceGroup -Name $RgName -Force
 Write-Host "Lab 3.5 Resource Group deleted cleanly." -ForegroundColor Gray
-
-
 ```
 
 ## 💰 Cost-Saving Best Practices
@@ -231,12 +221,12 @@ Write-Host "Lab 3.5 Resource Group deleted cleanly." -ForegroundColor Gray
 
 > **Instructions for Repository Maintainers:** Capture the screenshots below during execution and save them inside `./screenshots/` in your GitHub repository.
 
-| Step | Verification Artifact | Screenshot Placeholder | 
-| ----- | ----- | ----- | 
-| **1** | **Copilot Studio Real-Time Protection & Guardrails** showing protection/blocking rules and guardrail configuration. | `![Copilot Studio Guardrails](./screenshots/01-copilot-studio-guardrails.png)` | 
-| **2** | **APIM AI Gateway & Foundry Association** showing the APIM gateway configured for Foundry project/model traffic and rate/token policies. | `![APIM AI Gateway](./screenshots/02-apim-ai-gateway-foundry.png)` | 
-| **3** | **Allowed vs. Throttled (`429`) / Blocked Validation** showing both normal allowed requests and blocked/rate-limited responses. | `![Gateway and Guardrail Test](./screenshots/03-guardrail-allowed-blocked-test.png)` | 
-| **4** | **Defender for AI Services Blade** showing `AI services` enabled and prompt evidence / threat protection settings. | `![Defender for AI Services](./screenshots/04-defender-for-ai-services-enabled.png)` | 
+| Step | Verification Artifact | Screenshot Placeholder |
+| ----- | ----- | ----- |
+| **1** | **Copilot Studio Real-Time Protection & Guardrails** showing protection/blocking rules and guardrail configuration. | `![Copilot Studio Guardrails](./screenshots/01-copilot-studio-guardrails.png)` |
+| **2** | **APIM AI Gateway & Foundry Association** showing the APIM gateway configured for Foundry project/model traffic and rate/token policies. | `![APIM AI Gateway](./screenshots/02-apim-ai-gateway-foundry.png)` |
+| **3** | **Allowed vs. Throttled (`429`) / Blocked Validation** showing both normal allowed requests and blocked/rate-limited responses. | `![Gateway and Guardrail Test](./screenshots/03-guardrail-allowed-blocked-test.png)` |
+| **4** | **Defender for AI Services Blade** showing `AI services` enabled and prompt evidence / threat protection settings. | `![Defender for AI Services](./screenshots/04-defender-for-ai-services-enabled.png)` |
 
 ## 📚 Further Study & Official Documentation
 
