@@ -20,7 +20,7 @@ In this first **Phase 3 (Senior Information Security Administrator)** hands-on l
 
 ## 🗺️ Policy Guardrails, Exemption & Resource Lock Architecture
 
-```
+```mermaid
 flowchart TB
     subgraph Governance["🏛️ Governance & Guardrail Plane"]
         direction TB
@@ -47,7 +47,6 @@ flowchart TB
     style INIT fill:#EDE3FA,stroke:#5C2D91,stroke-width:1.5px,color:#000
     style EX fill:#FFF8E6,stroke:#D83B01,stroke-width:1.5px,color:#000
     style LOCK_RG fill:#FDE7E9,stroke:#A80000,stroke-width:1.5px,color:#000
-
 ```
 
 ## ✅ Prerequisites
