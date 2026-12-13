@@ -24,34 +24,40 @@ In this hands-on lab, you will harden an Azure Virtual Machine (`vm-sc500-lab25`
 
 ```
 flowchart TB
-    subgraph Admin["👤 Administrator (Azure Portal / Entra ID)"]
-        U["🛡️ Security / Infra Admin<br/>(MFA + RBAC Verified)"]
+    subgraph Admin["👤 Administrator - Azure Portal / Entra ID"]
+        U["🛡️ Security / Infra Admin<br/>MFA + RBAC verified"]
     end
 
-    subgraph VNet["🔷 Virtual Network: vnet-sc500-lab25 (10.25.0.0/16)"]
-        direction TB
-        subgraph BastionSub["🏰 AzureBastionSubnet (10.25.1.0/26)"]
-            BASTION["🔐 Azure Bastion Host<br/>(TLS 443 -> Private VM IP)"]
+    subgraph VNet["🔷 Virtual Network vnet-sc500-lab25 - 10.25.0.0/16"]
+        subgraph BastionSub["🏰 AzureBastionSubnet - 10.25.1.0/26"]
+            BASTION["🔐 Azure Bastion host<br/>TLS 443 from browser"]
         end
-        subgraph WorkloadSub["📦 snet-compute (10.25.2.0/24)"]
-            VM["💻 Azure VM: vm-sc500-lab25<br/>• No Public IP ❌<br/>• Disk Encryption Enabled 🔒<br/>• JIT Port Control + Defender Agent"]
+        subgraph WorkloadSub["📦 snet-compute - 10.25.2.0/24"]
+            NSG["🧱 NSG<br/>22 / 3389 allowed from Bastion subnet<br/>or opened on request by JIT"]
+            VM["💻 Azure VM vm-sc500-lab25<br/>• No public IP ❌<br/>• Managed disks encrypted 🔒<br/>• Defender for Servers agent"]
         end
     end
 
-    subgraph ControlPlane["☁️ Azure Control Plane & Defender"]
-        MDC["🛡️ Microsoft Defender for Cloud<br/>• Defender for Servers<br/>• JIT VM Access Policy<br/>• Security Alerts & Recommendations"]
-        KV["🔑 Azure Key Vault<br/>(Disk Encryption / CMK Support)"]
+    subgraph ControlPlane["☁️ Azure Control Plane and Defender"]
+        MDC["🛡️ Microsoft Defender for Cloud<br/>• Defender for Servers<br/>• JIT VM access policy<br/>• Alerts and recommendations"]
+        KV["🔑 Azure Key Vault<br/>customer-managed key"]
+        DES["🗝️ Disk Encryption Set"]
+        ARCSVC["🔗 Azure Arc service"]
     end
 
-    subgraph Hybrid["🌐 Hybrid & Multicloud Servers (On-Prem / AWS / GCP)"]
-        ARC["🔗 Azure Arc Connected Machine Agent<br/>(azcmagent -> Arc Resource Bridge / Entra SP)"]
+    subgraph Hybrid["🌐 Hybrid and multicloud servers - on-prem / AWS / GCP"]
+        ARC["🔗 Azure Arc Connected Machine agent<br/>azcmagent"]
     end
 
-    U -->|HTTPS 443 Browser Session| BASTION
-    BASTION -->|Private SSH 22 / RDP 3389| VM
-    MDC -->|JIT Port Rule & Threat Telemetry| VM
-    KV -.->|Key / Encryption Support| VM
-    ARC -->|Outbound HTTPS 443 Arc Agent| ControlPlane
+    U -->|"HTTPS 443 browser session"| BASTION
+    BASTION -->|"Private IP - SSH 22 or RDP 3389"| NSG
+    NSG --> VM
+    MDC -->|"JIT creates temporary NSG allow rules"| NSG
+    VM -->|"Agent telemetry"| MDC
+    KV -.->|"Key for disk encryption"| DES
+    DES -.->|"Encrypts managed disks"| VM
+    ARC -->|"Outbound HTTPS 443"| ARCSVC
+    ARCSVC -->|"Onboards to Defender for Servers"| MDC
 
     style Admin fill:#F3F9FF,stroke:#0078D4,stroke-width:2px,color:#000
     style VNet fill:#F8F9FA,stroke:#5C2D91,stroke-width:2px,color:#000
