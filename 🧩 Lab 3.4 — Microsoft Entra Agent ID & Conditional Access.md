@@ -20,7 +20,7 @@ In this hands-on lab, you will explore and govern AI agent identities under **Mi
 
 ## 🗺️ Entra Agent ID, Conditional Access & Defender XDR Blast-Radius Architecture
 
-```
+```mermaid
 flowchart TB
     subgraph Agents["🤖 AI Agents & Blueprints"]
         direction TB
