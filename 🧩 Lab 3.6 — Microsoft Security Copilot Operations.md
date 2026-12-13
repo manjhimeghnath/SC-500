@@ -20,7 +20,7 @@ In this capstone **Phase 3 (Senior Information Security Administrator)** hands-o
 
 ## 🗺️ Microsoft Security Copilot Operations & Agent Execution Architecture
 
-```
+```mermaid
 flowchart TB
     subgraph Governance["🏛️ Workspace & Access Governance"]
         direction TB
