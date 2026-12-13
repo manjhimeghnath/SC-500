@@ -21,41 +21,51 @@ In this hands-on lab, you will build a **Hub-and-Spoke Zero Trust network topolo
 ## 🗺️ Hub-Spoke Private Link & Azure Firewall Architecture Diagram
 
 ```
-flowchart LR
-    subgraph Internet["Public Internet"]
-        EXT["External Attacker or Public Client"]
+
+flowchart TB
+    subgraph Prep["Prerequisites and Network Plan"]
+        P1["Azure RBAC and Entra ID Access"]
+        P2["PowerShell 7 with Az Modules"]
+        P3["Hub VNet 10.23.0.0/16 and Spoke VNet 10.24.0.0/16"]
     end
 
-    subgraph HubVNet["Hub VNet - vnet-hub-sec 10.23.0.0/16"]
-        FW_SUB["AzureFirewallSubnet 10.23.1.0/26 - Azure Firewall 10.23.1.4"]
+    subgraph Steps["Sequential Lab Execution"]
+        S1["Step 1 - Create Resource Group, Hub and Spoke VNets and Peering"]
+        S2["Step 2 - Deploy Azure Firewall and Route Table 0.0.0.0/0"]
+        S3["Step 3 - Provision Storage, Key Vault and SQL with Public Access Disabled"]
+        S4["Step 4 - Deploy Private Endpoints and Link Private DNS Zones"]
+        S5["Step 5 - Test Private DNS, Firewall Egress and Public Denial from VM"]
     end
 
-    subgraph SpokeVNet["Spoke VNet - vnet-spoke-app 10.24.0.0/16"]
-        VM["snet-workload 10.24.1.0/24 - vm-app-client-01 with UDR"]
-        PE_STG["snet-private-endpoints 10.24.2.0/24 - pe-storage"]
-        PE_KV["snet-private-endpoints 10.24.2.0/24 - pe-keyvault"]
-        PE_SQL["snet-private-endpoints 10.24.2.0/24 - pe-sql"]
+    subgraph Auto["PowerShell Automation"]
+        A1["New-AzResourceGroup and New-AzVirtualNetwork"]
+        A2["New-AzFirewall, Rule Collections and New-AzRouteTable"]
+        A3["Disable PublicNetworkAccess on Storage, Key Vault and SQL"]
+        A4["New-AzPrivateEndpoint, Private DNS Zones and A Records"]
     end
 
-    subgraph PaaS["Hardened Azure PaaS - Public Access Disabled"]
-        STG["Azure Storage Account"]
-        KV["Azure Key Vault"]
-        SQL["Azure SQL Server"]
-        DNS["Azure Private DNS Zones"]
+    subgraph Ops["Operations, Cost, Evidence and Takeaways"]
+        C1["Cost Control - Delete RG, Deallocate VMs, Use Basic SKUs"]
+        E1["Evidence - Capture 5 Portal and VM Verification Screenshots"]
+        T1["Key Takeaway - Disable Public Access, Use Private DNS, Inspect Egress"]
     end
 
-    EXT -.->|Blocked - Public Access Disabled| STG
-    EXT -.->|Blocked - Public Access Disabled| KV
-    EXT -.->|Blocked - Public Access Disabled| SQL
-    VM -->|Default Route 0.0.0.0/0| FW_SUB
-    VM -->|Private DNS to 10.24.2.x| PE_STG
-    VM -->|Private DNS to 10.24.2.x| PE_KV
-    VM -->|Private DNS to 10.24.2.x| PE_SQL
-    PE_STG ===|Private Link| STG
-    PE_KV ===|Private Link| KV
-    PE_SQL ===|Private Link| SQL
-    DNS -.->|Linked to VNets| SpokeVNet
-    DNS -.->|Linked to VNets| HubVNet
+    P1 --> S1
+    P2 --> A1
+    P3 --> S1
+    S1 --> S2 --> S3 --> S4 --> S5
+    A1 --> A2 --> A3 --> A4
+    A4 -.->|Automates Steps 1 to 4| S4
+    S5 --> E1
+    S5 --> C1
+    E1 --> T1
+    C1 --> T1
+
+    style Prep fill:#F3F9FF,stroke:#0078D4,stroke-width:2px,color:#000000
+    style Steps fill:#F4FBF4,stroke:#107C10,stroke-width:2px,color:#000000
+    style Auto fill:#EDE3FA,stroke:#5C2D91,stroke-width:2px,color:#000000
+    style Ops fill:#FFF8E6,stroke:#D83B01,stroke-width:2px,color:#000000
+
 ```
 
 ## ✅ Prerequisites
