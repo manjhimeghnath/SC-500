@@ -204,8 +204,8 @@ Explanation: Effective incident response follows a disciplined loop: contain fir
 
 ## 🗺️ End-to-End SC-500 Architecture Reference (Mermaid)
 
-'''mermaid
-flowchart TB
+```mermaid
+   flowchart TB
     subgraph EDGE_AI [AI Gateway, Agents and App Entry]
         APIM["APIM AI Gateway - Auth, Rate/Token Limits, Guardrails"]
         AGENT["Entra Agent ID and Copilot Studio - Scoped Access"]
@@ -233,8 +233,9 @@ flowchart TB
     ARC_HYB -.->|"Server posture and events"| DEF
     DEF --> SENT
     SENT <-->|"Incident context and KQL"| COP
-    ---
-    
+ ```
+---
+
 ## 🔗 Official SC-500 Study Resources
 SC-500 Certification & Study Guide: Microsoft Learn — Exam SC-500: Implementing End-to-End Security Controls for Cloud and AI Workloads
 
