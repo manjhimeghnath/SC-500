@@ -1,4 +1,5 @@
 # 🏗️ Exam SC-500 Architecture Case Studies: 10 Multi-Step Scenarios & Answers
+---
 Ten multi-step cloud and AI security architecture case studies for Exam SC-500 (Microsoft Certified: Cloud and AI Security Engineer Associate)—covering AI agents & guardrails, hybrid & hub-spoke/Virtual WAN networking, and incident response, Sentinel & Security Copilot.
 ---
 
