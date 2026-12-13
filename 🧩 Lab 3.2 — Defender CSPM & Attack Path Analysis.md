@@ -20,7 +20,7 @@ In this hands-on lab, you will enable **Defender CSPM** (including agentless sca
 
 ## 🗺️ Cloud Security Graph & Attack Path Choke-Point Architecture
 
-```
+```mermaid
 flowchart LR
     subgraph Entry["🌐 1. Initial Exposure / Entry Point"]
         EXP["⚠️ Exposed Workload / Public Ingress<br/>(Public IP / Open Management / Misconfig)"]
@@ -50,8 +50,6 @@ flowchart LR
     style Target fill:#EDE3FA,stroke:#5C2D91,stroke-width:2px,color:#000
     style CSPM fill:#F3F9FF,stroke:#0078D4,stroke-width:2px,color:#000
     style APA fill:#DFF6DD,stroke:#107C10,stroke-width:1.5px,color:#000
-
-
 ```
 
 ## ✅ Prerequisites
