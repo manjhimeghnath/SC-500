@@ -10,13 +10,11 @@ This study guide provides 10 multi-step architecture case studies designed aroun
 Case Study 1: Multi-Agent Workflow Over APIM Gateway with Entra Agent ID & Purview DSPM
 Scenario: A financial services firm runs a multi-agent workflow (an orchestrator agent plus a research/retrieval agent) that queries internal knowledge and calls external tools. Leadership requires centralized rate/token throttling, least-privilege agent identity, and protection against sensitive data exposure in prompts and responses.
 
-Step 1 — Ingress & Throttling: How should agent calls to foundation models and tool APIs be routed and throttled?
+- Step 1 — Ingress & Throttling: How should agent calls to foundation models and tool APIs be routed and throttled?
+- Step 2 — Agent Identity & Blast Radius: How should the orchestrator and worker agents authenticate and be scoped in Microsoft Entra ID?
+- Step 3 — Data & Prompt Risk Governance: How do you identify overexposed data and govern sensitive data in AI interactions?
 
-Step 2 — Agent Identity & Blast Radius: How should the orchestrator and worker agents authenticate and be scoped in Microsoft Entra ID?
-
-Step 3 — Data & Prompt Risk Governance: How do you identify overexposed data and govern sensitive data in AI interactions?
-
-Answers:
+**Answers:**
 
 Route model and tool traffic through Azure API Management (APIM) configured as an AI Gateway with authentication, token/rate limiting, and diagnostics enabled, paired with AI content safety/guardrails.
 
