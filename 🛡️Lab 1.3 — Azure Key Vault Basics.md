@@ -1,4 +1,4 @@
-# 🔑 Lab 1.3 — Azure Key Vault Basics
+# 🔑 Lab 1.3 — Azure Key Vault Basics.
 
 > **Centralizing Cryptographic Keys, Application Secrets, and TLS Certificates with Strict Control-Plane vs. Data-Plane Access Separation**
 
