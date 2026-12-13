@@ -23,32 +23,32 @@ In this hands-on lab, you will configure **real-time protection and guardrails f
 ```
 flowchart TB
     subgraph Users["Users & Invokers"]
-        U1["Copilot Studio Agent User (M365 / Web / Channel)"]
-        U2["API / App Consumer (Calling Foundry via APIM)"]
+        U1["Copilot Studio Agent User - M365, Web or Channel"]
+        U2["API or App Consumer - Calling Foundry via APIM"]
     end
 
-    subgraph RuntimeGuard["Agent & Gateway Guardrail Layer"]
+    subgraph RuntimeGuard["Agent and Gateway Guardrail Layer"]
         direction TB
-        CS["Microsoft Copilot Studio Agent - Real-Time Protection, Blocking Rules & Tool/Knowledge Guardrails"]
-        APIM["Azure API Management AI Gateway - Caller Auth, Policy Enforcement & Token/Rate Limits (429 Controls)"]
+        CS["Microsoft Copilot Studio Agent - Real-Time Protection, Blocking Rules and Guardrails"]
+        APIM["Azure API Management AI Gateway - Caller Auth, Policy Enforcement and Rate Limits"]
     end
 
-    subgraph AIModels["Microsoft Foundry & Model Layer"]
-        FND["Microsoft Foundry Models & Projects - Content Safety, Prompt Shields & Guardrails"]
+    subgraph AIModels["Microsoft Foundry and Model Layer"]
+        FND["Microsoft Foundry Models and Projects - Content Safety, Prompt Shields and Guardrails"]
     end
 
-    subgraph ThreatOps["Threat Detection & Governance"]
-        DEF_AI["Defender for AI Services - AI Threat Alerts & Prompt Evidence"]
-        LOGS["Gateway & Security Telemetry - Metrics, GatewayLogs & Alerts"]
+    subgraph ThreatOps["Threat Detection and Governance"]
+        DEF_AI["Defender for AI Services - AI Threat Alerts and Prompt Evidence"]
+        LOGS["Gateway and Security Telemetry - Metrics, GatewayLogs and Alerts"]
     end
 
     U1 --> CS
     CS --> APIM
     U2 --> APIM
-    APIM -->|Enforces Limits & Policies| FND
-    CS -->|Emits Telemetry & Threat Signals| DEF_AI
-    APIM -->|Emits Telemetry & Threat Signals| DEF_AI
-    FND -->|Emits Telemetry & Threat Signals| DEF_AI
+    APIM -->|Enforces Limits and Policies| FND
+    CS -->|Emits Telemetry and Threat Signals| DEF_AI
+    APIM -->|Emits Telemetry and Threat Signals| DEF_AI
+    FND -->|Emits Telemetry and Threat Signals| DEF_AI
     APIM --> LOGS
     DEF_AI --> LOGS
 
