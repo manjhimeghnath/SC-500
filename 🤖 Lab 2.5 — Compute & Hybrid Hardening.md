@@ -22,7 +22,7 @@ In this hands-on lab, you will harden an Azure Virtual Machine (`vm-sc500-lab25`
 
 ## 🗺️ Compute & Hybrid Hardening Architecture Diagram
 
-```
+```mermaid
 flowchart TB
     subgraph ADMIN["Administrator"]
         U["Security or Infra Admin - MFA and RBAC verified"]
