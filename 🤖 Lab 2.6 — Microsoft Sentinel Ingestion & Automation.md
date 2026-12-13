@@ -20,7 +20,7 @@ In this capstone **Phase 2 (Engineer)** hands-on lab, you will provision a **Log
 
 ## 🗺️ Microsoft Sentinel Ingestion, KQL Detection & SOAR Architecture
 
-```
+```mermaid
 flowchart LR
     subgraph Sources["📡 Telemetry & Log Sources"]
         direction TB
@@ -51,7 +51,6 @@ flowchart LR
     style Sentinel fill:#F4FBF4,stroke:#107C10,stroke-width:2px,color:#000
     style KQL fill:#FFF8E6,stroke:#D83B01,stroke-width:1.5px,color:#000
     style LA fill:#E6F2FF,stroke:#005A9E,stroke-width:1.5px,color:#000
-
 ```
 
 ## ✅ Prerequisites
