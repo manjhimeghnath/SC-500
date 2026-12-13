@@ -25,48 +25,52 @@ In this hands-on lab, you will harden an Azure Virtual Machine (`vm-sc500-lab25`
 ```
 
 flowchart TB
-    subgraph Admin["👤 Administrator - Azure Portal / Entra ID"]
-        U["🛡️ Security / Infra Admin<br/>MFA + RBAC verified"]
+    subgraph ADMIN["Administrator"]
+        U["Security or Infra Admin - MFA and RBAC verified"]
     end
 
-    subgraph VNet["🔷 Virtual Network vnet-sc500-lab25 - 10.25.0.0/16"]
-        subgraph BastionSub["🏰 AzureBastionSubnet - 10.25.1.0/26"]
-            BASTION["🔐 Azure Bastion host<br/>TLS 443 from browser"]
+    subgraph VNET["VNet vnet-sc500-lab25 - 10.25.0.0/16"]
+        subgraph BSUB["AzureBastionSubnet - 10.25.1.0/26"]
+            BASTION["Azure Bastion host - TLS 443"]
         end
-        subgraph WorkloadSub["📦 snet-compute - 10.25.2.0/24"]
-            NSG["🧱 NSG<br/>22 / 3389 allowed from Bastion subnet<br/>or opened on request by JIT"]
-            VM["💻 Azure VM vm-sc500-lab25<br/>• No public IP ❌<br/>• Managed disks encrypted 🔒<br/>• Defender for Servers agent"]
+        subgraph WSUB["snet-compute - 10.25.2.0/24"]
+            NSG["NSG - ports 22 and 3389 allowed from Bastion subnet or opened by JIT"]
+            VM["VM vm-sc500-lab25 - no public IP - encrypted disks - Defender agent"]
         end
     end
 
-    subgraph ControlPlane["☁️ Azure Control Plane and Defender"]
-        MDC["🛡️ Microsoft Defender for Cloud<br/>• Defender for Servers<br/>• JIT VM access policy<br/>• Alerts and recommendations"]
-        KV["🔑 Azure Key Vault<br/>customer-managed key"]
-        DES["🗝️ Disk Encryption Set"]
-        ARCSVC["🔗 Azure Arc service"]
+    subgraph CP["Azure Control Plane and Defender"]
+        MDC["Defender for Cloud - Defender for Servers - JIT policy - alerts"]
+        KV["Azure Key Vault - customer managed key"]
+        DES["Disk Encryption Set"]
+        ARCSVC["Azure Arc service"]
     end
 
-    subgraph Hybrid["🌐 Hybrid and multicloud servers - on-prem / AWS / GCP"]
-        ARC["🔗 Azure Arc Connected Machine agent<br/>azcmagent"]
+    subgraph HYB["Hybrid and multicloud servers"]
+        ARC["Azure Arc Connected Machine agent"]
     end
 
-    U -->|"HTTPS 443 browser session"| BASTION
-    BASTION -->|"Private IP - SSH 22 or RDP 3389"| NSG
+    U -->|"HTTPS 443"| BASTION
+    BASTION -->|"SSH 22 or RDP 3389 over private IP"| NSG
     NSG --> VM
-    MDC -->|"JIT creates temporary NSG allow rules"| NSG
+    MDC -->|"JIT adds temporary NSG rules"| NSG
     VM -->|"Agent telemetry"| MDC
-    KV -.->|"Key for disk encryption"| DES
-    DES -.->|"Encrypts managed disks"| VM
+    KV -.->|"Key"| DES
+    DES -.->|"Encrypts disks"| VM
     ARC -->|"Outbound HTTPS 443"| ARCSVC
-    ARCSVC -->|"Onboards to Defender for Servers"| MDC
+    ARCSVC -->|"Onboards to Defender"| MDC
 
-    style Admin fill:#F3F9FF,stroke:#0078D4,stroke-width:2px,color:#000
-    style VNet fill:#F8F9FA,stroke:#5C2D91,stroke-width:2px,color:#000
-    style BastionSub fill:#FFF8E6,stroke:#D83B01,stroke-width:1.5px,color:#000
-    style WorkloadSub fill:#E6F2FF,stroke:#005A9E,stroke-width:1.5px,color:#000
-    style ControlPlane fill:#F4FBF4,stroke:#107C10,stroke-width:2px,color:#000
-    style Hybrid fill:#EDE3FA,stroke:#5C2D91,stroke-width:2px,color:#000
+    classDef admin fill:#E6F2FF,stroke:#0078D4,color:#000
+    classDef net fill:#FFF8E6,stroke:#D83B01,color:#000
+    classDef compute fill:#E6F2FF,stroke:#005A9E,color:#000
+    classDef cloud fill:#E6F4EA,stroke:#107C10,color:#000
+    classDef hybrid fill:#EDE3FA,stroke:#5C2D91,color:#000
 
+    class U admin
+    class BASTION,NSG net
+    class VM compute
+    class MDC,KV,DES,ARCSVC cloud
+    class ARC hybrid
 
 ```
 
